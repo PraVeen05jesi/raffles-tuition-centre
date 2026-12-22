@@ -8,8 +8,44 @@
       name="description"
       content="Primary and Secondary Tamil tuition in Singapore aligned with the MOE syllabus and Cambridge curriculum. Small groups of five, every Saturday at 7 Hindoo Road."
     />
+    <link rel="canonical" href="https://raffles-tuition.netlify.app/" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://raffles-tuition.netlify.app/" />
+    <meta property="og:title" content="Raffles Tuition Centre — Primary and Secondary Tamil Tuition in Singapore" />
+    <meta
+      property="og:description"
+      content="Primary and Secondary Tamil tuition in Singapore aligned with the MOE syllabus and Cambridge curriculum. Small groups of five, every Saturday at 7 Hindoo Road."
+    />
+    <meta property="og:image" content="https://raffles-tuition.netlify.app/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Raffles Tuition Centre — Primary and Secondary Tamil tuition in Singapore" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Raffles Tuition Centre — Primary and Secondary Tamil Tuition in Singapore" />
+    <meta
+      name="twitter:description"
+      content="Primary and Secondary Tamil tuition in Singapore aligned with the MOE syllabus and Cambridge curriculum. Small groups of five, every Saturday at 7 Hindoo Road."
+    />
+    <meta name="twitter:image" content="https://raffles-tuition.netlify.app/og-image.jpg" />
   </head>
   <body>
+    <!-- Static form declaration for Netlify Forms build-time detection -->
+    <form name="enquiry" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="name" />
+      <input type="text" name="contact" />
+      <select name="level">
+        <option value="Primary (MOE Tamil)">Primary (MOE Tamil)</option>
+        <option value="Secondary (O-Level / IGCSE)">Secondary (O-Level / IGCSE)</option>
+        <option value="Junior College (A-Level / IB)">Junior College (A-Level / IB)</option>
+        <option value="Not sure yet">Not sure yet</option>
+      </select>
+      <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

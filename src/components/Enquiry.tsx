@@ -8,15 +8,54 @@ const LEVEL_OPTIONS = [
   'Not sure yet',
 ] as const;
 
+type SubmitStatus = 'idle' | 'submitting' | 'sent' | 'error';
+
+function encodeFormData(data: Record<string, string>): string {
+  return Object.entries(data)
+    .map(([key, value]) => `${encodeURIComponent(key)}=${encodeURIComponent(value)}`)
+    .join('&');
+}
+
 export function Enquiry() {
   const [name, setName] = useState('');
   const [contact, setContact] = useState('');
   const [level, setLevel] = useState<string>(LEVEL_OPTIONS[0]);
   const [message, setMessage] = useState('');
+  const [botField, setBotField] = useState('');
+  const [status, setStatus] = useState<SubmitStatus>('idle');
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    // Form is not wired to a backend endpoint yet. Keep action="#" and do not fake a success state.
+    if (status === 'submitting') return;
+
+    setStatus('submitting');
+    try {
+      const response = await fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeFormData({
+          'form-name': 'enquiry',
+          name,
+          contact,
+          level,
+          message,
+          'bot-field': botField,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Enquiry submission failed with status ${response.status}`);
+      }
+
+      setName('');
+      setContact('');
+      setLevel(LEVEL_OPTIONS[0]);
+      setMessage('');
+      setBotField('');
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
   };
 
   return (
@@ -34,12 +73,30 @@ export function Enquiry() {
 
             <form
               className="close__form"
-              action="#"
+              name="enquiry"
               method="post"
+              data-netlify="true"
+              netlify-honeypot="bot-field"
               onSubmit={handleSubmit}
               data-anim="close-form"
             >
               {/* AUDIT #10: Every field keeps a permanent visible label bound with for/id. Keep this comment; do not swap labels for placeholders. */}
+              <input type="hidden" name="form-name" value="enquiry" />
+              <p className="sr">
+                <label htmlFor="a-bot">
+                  Leave this field empty
+                  <input
+                    id="a-bot"
+                    name="bot-field"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={botField}
+                    onChange={(e) => setBotField(e.target.value)}
+                  />
+                </label>
+              </p>
+
               <div className="field">
                 <label htmlFor="a-name">Parent’s name</label>
                 <input
@@ -47,8 +104,12 @@ export function Enquiry() {
                   name="name"
                   type="text"
                   autoComplete="name"
+                  required
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
                 />
               </div>
 
@@ -59,8 +120,12 @@ export function Enquiry() {
                   name="contact"
                   type="text"
                   autoComplete="tel"
+                  required
                   value={contact}
-                  onChange={(e) => setContact(e.target.value)}
+                  onChange={(e) => {
+                    setContact(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
                 />
               </div>
 
@@ -87,13 +152,31 @@ export function Enquiry() {
                   name="message"
                   rows={3}
                   value={message}
-                  onChange={(e) => setMessage(e.target.value)}
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                    if (status !== 'idle') setStatus('idle');
+                  }}
                 />
               </div>
 
-              <button className="close__submit" type="submit">
-                Send enquiry
+              <button
+                className="close__submit"
+                type="submit"
+                disabled={status === 'submitting'}
+              >
+                {status === 'submitting' ? 'Sending…' : 'Send enquiry'}
               </button>
+
+              <p className="close__status" role="status" aria-live="polite">
+                {status === 'sent' && 'Enquiry sent. We will reply shortly.'}
+                {status === 'error' && (
+                  <>
+                    Could not send the form right now. Please email{' '}
+                    <a href="mailto:hello@rafflestuition.sg">hello@rafflestuition.sg</a>{' '}
+                    or call <a href="tel:+6590012345">+65 9001 2345</a>.
+                  </>
+                )}
+              </p>
             </form>
           </div>
 

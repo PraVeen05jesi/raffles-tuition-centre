@@ -68,10 +68,10 @@ export function Testimonials() {
                 />
               )}
               <p className="quote__text">{item.text}</p>
-              <footer className="quote__meta">
-                <span className="quote__speaker">{item.speaker}</span>
+              <p className="quote__meta">
+                <cite className="quote__speaker">{item.speaker}</cite>
                 <span className="quote__context">{item.context}</span>
-              </footer>
+              </p>
             </blockquote>
           ))}
         </div>

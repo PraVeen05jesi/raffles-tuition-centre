@@ -63,7 +63,8 @@
     border-top: 1px solid var(--rule-warm);
   }
   .fact b {
-    font-size: 30px;
+    font-size: clamp(21px, 5.7vw, 30px);
+    white-space: nowrap;
   }
   .fact span {
     font-size: 10.5px;

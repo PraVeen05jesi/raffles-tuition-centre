@@ -37,7 +37,8 @@
 
 .daybar__block--jc {
   flex: 90 1 0;
-  background: var(--pink);
+  /* Darkened slightly from --pink (#E51E69, 4.45:1) to meet 4.5:1 AA with white text (4.70:1) */
+  background: #DE1D65;
   color: #FFFFFF;
 }
 

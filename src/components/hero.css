@@ -3,12 +3,13 @@
   grid-template-columns: 1.02fr .98fr;
   min-height: 660px;
   border-bottom: 1px solid var(--rule);
+  container-type: inline-size;
 }
 
 .hero__copy {
   background: var(--accent);
   color: #FFFFFF;
-  padding: 88px 60px 84px max(48px, calc((100vw - 1280px) / 2 + 48px));
+  padding: 88px 60px 84px max(48px, calc((100cqw - 1280px) / 2 + 48px));
   display: flex;
   flex-direction: column;
   justify-content: center;
