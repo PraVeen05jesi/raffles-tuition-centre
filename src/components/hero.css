@@ -10,7 +10,7 @@
   position: relative;
   background: var(--accent);
   color: #FFFFFF;
-  padding: 88px 60px 84px 24px;
+  padding: 88px 60px 84px 48px;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -60,10 +60,13 @@
   }
 }
 
-@media (min-width: 1408px) {
+@media (min-width: 1200px) {
   .hero__copy {
-    padding-left: max(8px, calc((100cqw - 1408px) / 2));
+    padding-left: max(48px, calc((100cqw - 1408px) / 2));
   }
+}
+
+@media (min-width: 1408px) {
   .hero__specimen {
     width: 72px;
     height: 72px;

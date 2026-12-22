@@ -16,7 +16,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
     const mm = gsap.matchMedia();
     let h1Split: SplitText | null = null;
 
-    const ctx = gsap.context(() => {
+    const ctx = gsap.context((self) => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         // 1. hero.enter — on mount, no ScrollTrigger
         const heroItems = root.querySelectorAll('[data-anim="hero-enter"]');
@@ -36,7 +36,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
         if (h1) {
           const runSplit = () => {
             if (cancelled || h1Split) return;
-            ctx.add(() => {
+            self.add(() => {
               h1Split = SplitText.create(h1, { type: 'lines', linesClass: 'h1-line' });
               gsap.from(h1Split.lines, {
                 y: 24,
@@ -93,6 +93,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
         root.querySelectorAll('.sec__head').forEach((head) => {
           const groups = head.querySelectorAll('[data-anim="head-left"], [data-anim="head-right"]');
           if (groups.length === 0) return;
+          const isFees = Boolean(head.closest('#fees'));
           gsap.from(groups, {
             y: 18,
             opacity: 0,
@@ -102,7 +103,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: head,
-              start: 'top 82%',
+              start: isFees ? 'top bottom' : 'top 82%',
               once: true,
             },
           });
@@ -121,6 +122,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
           if (!list) return;
           const rules = list.querySelectorAll('[data-anim="accent-rule"]');
           if (rules.length === 0) return;
+          const isFees = selector === '[data-anim="terms-list"]';
           gsap.from(rules, {
             scaleX: 0,
             transformOrigin: 'left center',
@@ -129,7 +131,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
             clearProps: 'transform',
             scrollTrigger: {
               trigger: list,
-              start: 'top 85%',
+              start: isFees ? 'top bottom' : 'top 85%',
               once: true,
             },
           });
@@ -145,6 +147,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
         rowGroups.forEach(({ container, item }) => {
           const el = root.querySelector(container);
           if (!el) return;
+          const isFees = container === '[data-anim="terms-list"]';
           const items = el.querySelectorAll(item);
           if (items.length > 0) {
             gsap.from(items, {
@@ -156,7 +159,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
               clearProps: 'transform,opacity',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 85%',
+                start: isFees ? 'top bottom' : 'top 85%',
                 once: true,
               },
             });
@@ -174,7 +177,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
               clearProps: 'transform',
               scrollTrigger: {
                 trigger: el,
-                start: 'top 85%',
+                start: isFees ? 'top bottom' : 'top 85%',
                 once: true,
               },
             });
@@ -213,7 +216,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
           const tl = gsap.timeline({
             scrollTrigger: {
               trigger: payplan,
-              start: 'top 82%',
+              start: 'top bottom',
               once: true,
             },
           });
@@ -304,7 +307,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
             clearProps: 'transform,opacity',
             scrollTrigger: {
               trigger: closeSection,
-              start: 'top 85%',
+              start: 'top bottom',
               once: true,
             },
           });

@@ -74,7 +74,7 @@ export const SITE_FACTS = {
    * [needs client] Final PDPA consent wording and privacy policy URL (Punch list item #5).
    * Temporarily links to the client's existing live privacy policy page on rafflestuition.sg.
    */
-  privacyConsentText: 'We use your name and number only to reply about this enquiry. See our ',
+  privacyConsentText: 'We use your name and contact details only to reply about this enquiry. See our ',
   privacyPolicyUrl: 'https://rafflestuition.sg/privacy-policy/',
   privacyPolicyLabel: 'privacy policy',
 

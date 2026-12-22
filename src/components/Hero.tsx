@@ -1,7 +1,9 @@
-import heroLessonUrl from '../assets/images/hero-lesson.jpg';
-import heroLesson640Jpg from '../assets/images/responsive/hero-lesson-640w.jpg';
-import heroLesson640Webp from '../assets/images/responsive/hero-lesson-640w.webp';
-import heroLesson1024Webp from '../assets/images/responsive/hero-lesson-1024w.webp';
+import heroLesson800Jpg from '../assets/images/responsive/hero-lesson-800w.jpg';
+import heroLesson1200Jpg from '../assets/images/responsive/hero-lesson-1200w.jpg';
+import heroLesson1600Jpg from '../assets/images/responsive/hero-lesson-1600w.jpg';
+import heroLesson800Webp from '../assets/images/responsive/hero-lesson-800w.webp';
+import heroLesson1200Webp from '../assets/images/responsive/hero-lesson-1200w.webp';
+import heroLesson1600Webp from '../assets/images/responsive/hero-lesson-1600w.webp';
 import { TamilSpecimenMark } from './marks/TamilSpecimenMark';
 import './hero.css';
 
@@ -40,16 +42,16 @@ export function Hero() {
         <picture>
           <source
             type="image/webp"
-            srcSet={`${heroLesson640Webp} 640w, ${heroLesson1024Webp} 1024w`}
-            sizes="(max-width: 1000px) 100vw, 49vw"
+            srcSet={`${heroLesson800Webp} 800w, ${heroLesson1200Webp} 1200w, ${heroLesson1600Webp} 1600w`}
+            sizes="(max-width: 1000px) 100vw, 1600px"
           />
           <img
-            src={heroLessonUrl}
-            srcSet={`${heroLesson640Jpg} 640w, ${heroLessonUrl} 1024w`}
-            sizes="(max-width: 1000px) 100vw, 49vw"
+            src={heroLesson1600Jpg}
+            srcSet={`${heroLesson800Jpg} 800w, ${heroLesson1200Jpg} 1200w, ${heroLesson1600Jpg} 1600w`}
+            sizes="(max-width: 1000px) 100vw, 1600px"
             alt="A Tamil lesson in progress: a teacher at the whiteboard and a class of primary students at their desks"
-            width={1024}
-            height={512}
+            width={1600}
+            height={800}
             data-anim="hero-photo"
           />
         </picture>
