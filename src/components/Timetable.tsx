@@ -22,7 +22,12 @@ export function Timetable() {
   return (
     <section id="timetable" className="band" aria-labelledby="timetable-heading">
       <div className="wrap">
-        <SectionHead eyebrow="Every Saturday" heading="The week, in one day" headingId="timetable-heading">
+        <SectionHead
+          eyebrow="Every Saturday"
+          heading="The week, in one day"
+          headingId="timetable-heading"
+          marginNote="Saturdays, 10am to 5pm"
+        >
           <p>
             All classes run on Saturdays at 7 Hindoo Road, in the same room, one after another. A parent can drop a Primary child at ten and a Secondary child at half past eleven, and collect both in the afternoon.
           </p>
@@ -50,6 +55,9 @@ export function Timetable() {
               </span>
               <span className="tt__class">{row.label}</span>
               <span className="tt__note">{row.note}</span>
+              {index < ROWS.length - 1 && (
+                <span className="row-rule" aria-hidden="true" data-anim="row-rule" />
+              )}
             </li>
           ))}
         </ul>

@@ -8,11 +8,11 @@
 }
 
 .term {
+  position: relative;
   display: grid;
   grid-template-columns: 40px 1fr;
   gap: 12px;
   padding: 22px 0;
-  border-top: 1px solid var(--rule);
   align-items: baseline;
   min-width: 0;
 }

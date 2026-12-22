@@ -5,6 +5,7 @@ import { SmallGroupMark } from './marks/SmallGroupMark';
 import { StepByStepMark } from './marks/StepByStepMark';
 import { ExamReadinessMark } from './marks/ExamReadinessMark';
 import { CulturalRootsMark } from './marks/CulturalRootsMark';
+import { ClassroomPlanMark } from './marks/ClassroomPlanMark';
 import './approach.css';
 
 interface Principle {
@@ -51,7 +52,12 @@ export function Approach() {
   return (
     <section id="approach" className="band" aria-labelledby="approach-heading">
       <div className="wrap">
-        <SectionHead eyebrow="About us" heading="Our Approach" headingId="approach-heading">
+        <SectionHead
+          eyebrow="About us"
+          heading="Our Approach"
+          headingId="approach-heading"
+          marginNote="Classes of five"
+        >
           <p>
             Our goal is not only to help students achieve excellent results, but also to instill confidence, critical thinking, and a love for learning that will benefit them for life.
           </p>
@@ -67,13 +73,20 @@ export function Approach() {
               className={`principle${index < 2 ? ' accent-rule' : ''}`}
               data-anim="principle-row"
             >
-              {index === 0 && <span className="accent-rule-line" aria-hidden="true" data-anim="accent-rule" />}
+              {index === 0 && (
+                <span className="accent-rule-line" aria-hidden="true" data-anim="accent-rule" />
+              )}
               {index === 1 && (
-                <span
-                  className="accent-rule-line accent-rule-line--desktop-second"
-                  aria-hidden="true"
-                  data-anim="accent-rule"
-                />
+                <>
+                  <span
+                    className="accent-rule-line accent-rule-line--desktop-second"
+                    aria-hidden="true"
+                    data-anim="accent-rule"
+                  />
+                </>
+              )}
+              {index >= 2 && (
+                <span className="row-rule row-rule--top" aria-hidden="true" data-anim="row-rule" />
               )}
               <div className="principle__mark">
                 <Mark />
@@ -85,6 +98,12 @@ export function Approach() {
               </div>
             </li>
           ))}
+          <li className="approach__plan" aria-hidden="true">
+            <span className="row-rule row-rule--top" aria-hidden="true" data-anim="row-rule" />
+            <div className="approach__plan-plate">
+              <ClassroomPlanMark />
+            </div>
+          </li>
         </ol>
       </div>
     </section>

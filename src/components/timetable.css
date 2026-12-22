@@ -7,17 +7,16 @@
 }
 
 .tt__row {
+  position: relative;
   display: grid;
   grid-template-columns: 190px 1fr auto;
   gap: 24px;
   align-items: center;
   padding: 22px 0;
-  border-bottom: 1px solid var(--rule);
   min-width: 0;
 }
 
 .tt__row:last-child {
-  border-bottom: 0;
   padding-bottom: 0;
 }
 

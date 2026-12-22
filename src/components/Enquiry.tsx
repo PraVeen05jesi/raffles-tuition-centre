@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import { MapFragmentMark } from './marks/MapFragmentMark';
+import { SITE_FACTS } from '../data/siteFacts';
 import './enquiry.css';
 
 const LEVEL_OPTIONS = [
@@ -177,17 +179,26 @@ export function Enquiry() {
                   </>
                 )}
               </p>
+
+              <p className="close__privacy">
+                {SITE_FACTS.privacyConsentText}
+                <a href={SITE_FACTS.privacyPolicyUrl}>{SITE_FACTS.privacyPolicyLabel}</a>.
+              </p>
             </form>
           </div>
 
           <div className="close__addresses">
             <address className="addr">
               <p className="addr__label">Campus</p>
-              <p className="addr__body">
-                7 Hindoo Road
-                <br />
-                Singapore 209108
-              </p>
+              <div className="addr__map">
+                <MapFragmentMark />
+                <span className="addr__leader" aria-hidden="true" />
+                <p className="addr__body">
+                  7 Hindoo Road
+                  <br />
+                  Singapore 209108
+                </p>
+              </div>
             </address>
 
             <address className="addr">

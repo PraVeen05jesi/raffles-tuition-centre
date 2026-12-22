@@ -49,6 +49,7 @@ logo file itself.
   --paper:  #FFFFFF;   /* page ground */
   --field:  #F7F7FF;   /* pale lavender: testimonial band, pay-plan stop block, day-bar lunch */
   --dark:   #1B1B25;   /* the footer, and nothing else */
+  --grain:  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); /* static paper grain, alpha only, opacity .04 on hero field */
 
   /* ink */
   --ink:    #1F242E;   /* all headings and body text on light */
@@ -799,6 +800,25 @@ The 9×9 colour squares before each timetable time (1px outline at `rgba(31,36,4
 numbered counters in the module list and the fee terms (Fraunces, `--accent`), and the dashed
 connector. Nothing else is drawn.
 
+### 6.5 The three additional drawn marks
+
+Drawn in the same hand as the five principle marks in 6.1: `viewBox="0 0 40 40"`, no
+width/height attributes, 5-unit outer margin (geometry inside `5..35`), single stroke weight `2`
+matching the violet outlines in 6.1, default `butt` linecap, `fill="none"` on outlines, solid
+fills only for the existing accent colours (`--pink`, `--accent`), and `aria-hidden="true"
+focusable="false"`. Stored as inline SVG React components beside the five marks in
+`src/components/marks/` so strokes inherit `currentColor`.
+
+1. **`classroom-plan.svg`** (`ClassroomPlanMark.tsx`) — a plan view: a room outline (`30×30`),
+   one desk line across the middle, five seats drawn as small open squares (three above, two
+   below, echoing mark 02), one seat marked in `--pink`. Used in the Approach band.
+2. **`map-fragment.svg`** (`MapFragmentMark.tsx`) — an abstract street diagram of five lines at
+   right angles, one `--accent` dot, and a hairline leader to the label `"7 Hindoo Road"`. Not a
+   real map, no tiles, no Google embed. Used beside the Campus address in the footer.
+3. **`tamil-specimen.svg`** (`TamilSpecimenMark.tsx`) — one Tamil letter (`அ`) drawn as a
+   large single-weight outline vector specimen rather than set in a font. Used in the hero's
+   outer margin at `1024px` and above, hidden below it.
+
 ---
 
 ## 7. Motion — the GSAP specification
@@ -827,9 +847,12 @@ block; if SplitText is available, split by **line** only).
 | 9 | `teachers.in` | `.teachers`, start `top 85%` | each `<figure>`: `y: 22 → 0`, `opacity: 0 → 1` | 0.6s | `power2.out` | 0.07s |
 | 10 | `quotes.in` | `.feedback`, start `top 85%` | each `<blockquote>`: `y: 16 → 0`, `opacity: 0 → 1` | 0.6s | `power2.out` | 0.07s |
 | 11 | `close.in` | `.close`, start `top 85%` | the H2 group, then the form: `y: 18 → 0`, `opacity: 0 → 1` | 0.6s | `power2.out` | 0.08s |
+| 12 | `h1.lines` | on mount, with `hero.enter` | H1 lines via `SplitText` (`type: "lines"`): `y: 24 → 0`, `opacity: 0 → 1` | 0.9s each | `power3.out` | 0.09s |
+| 13 | `rules.draw` | each list, start `top 85%` | every row divider inside the list: `scaleX: 0 → 1`, `transform-origin: left` | 0.4s | `power2.inOut` | 0.06s |
+| 14 | `paper.grain` | static (no trigger, not animated) | `--grain` `::after` layer on `.hero__copy` at `opacity: .04` | — | — | — |
 
 Every ScrollTrigger is `{ trigger, start, once: true }`. Nothing fires above the fold except
-`hero.enter` and `hero.photo`. The header does not animate at all.
+`hero.enter`, `h1.lines` and `hero.photo`. The header does not animate at all.
 
 ### 7.2 What the motion must not do
 
@@ -839,12 +862,15 @@ Every ScrollTrigger is `{ trigger, start, once: true }`. Nothing fires above the
 - No width/height/margin animation (layout thrash). Bars animate with `clip-path` or `scaleX`.
 - No `filter: blur`, no colour animation, no parallax, no scroll-jacking, no marquee, no
   autoplay, no cursor follower, no element that loops.
-- No character-by-character reveal on the serif H1; it is a headline, not a logo.
-- No two animations on the same element, and no animation longer than 1.4s.
+- No character-by-character reveal on the serif H1; it is a headline, not a logo. (Line-by-line
+  reveal via `SplitText` is permitted under row 12 `h1.lines`.)
+- No two animations on the same element, and no animation longer than 1.4s. (`rules.draw`
+  animates the divider `<span>` separately from `rows.rise`, so it never delays the row text.)
 - Nothing that delays the H1: it must be painted in the first frame (no `opacity: 0` in the
   initial HTML unless GSAP sets it back within the same tick, and never on the H1 before the
   first paint — set the initial state with a `gsap.set()` inside the same effect that animates
   it, or use a `from()` tween).
+- Static paper grain (`--grain`) is a non-animated CSS texture layer, permitted as row 14.
 
 ### 7.3 The pattern
 
@@ -878,6 +904,23 @@ element in its final state (the CSS default, since all initial states are set by
 CSS). In CSS, `@media (prefers-reduced-motion: reduce){ html { scroll-behavior: auto } }` so the
 anchor links jump instead of gliding. The page must be complete and readable with motion off —
 test it by emulating the preference, not by deleting the tweens.
+
+### 7.5 The three motion additions
+
+Rows 12 to 14 in 7.1 extend the prospectus motion without altering any existing animation:
+
+- **12. `h1.lines`** — reveals the hero H1 by line (never by character) via GSAP `SplitText`
+  (`type: "lines"`), `y: 24 → 0`, `opacity: 0 → 1`, `0.9s`, `power3.out`, `0.09s` stagger,
+  starting on mount alongside `hero.enter` and reverted on cleanup. The H1 remains painted on the
+  first frame (`gsap.from()` only, no hidden initial HTML).
+- **13. `rules.draw`** — draws every row divider inside a list (`principles`, `course__specs`,
+  `tt`, `terms`) left to right using `scaleX: 0 → 1`, `transform-origin: left`, `0.4s`,
+  `power2.inOut`, `0.06s` stagger, sharing the list's `top 85%`, `once: true` trigger without
+  delaying `rows.rise`.
+- **14. `paper.grain`** — static texture, not animated. Defined as `--grain` in 2.1 (SVG
+  `feTurbulence fractalNoise`, `baseFrequency=".8"`, `numOctaves="3"`, `feColorMatrix` mapped to
+  alpha only) and layered as `.hero__copy::after` at `opacity: .04`, `pointer-events: none`,
+  above the flat `--accent` field and below `.hero__inner`.
 
 ---
 

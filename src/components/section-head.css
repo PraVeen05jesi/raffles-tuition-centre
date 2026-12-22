@@ -1,9 +1,12 @@
 .sec__head {
+  margin-bottom: 56px;
+}
+
+.sec__head-inner {
   display: grid;
   grid-template-columns: .9fr 1.4fr;
   gap: 64px;
   align-items: start;
-  margin-bottom: 56px;
 }
 
 .sec__head .eyebrow {
@@ -31,9 +34,11 @@
 
 @media (max-width: 1000px) {
   .sec__head {
+    margin-bottom: 40px;
+  }
+  .sec__head-inner {
     grid-template-columns: 1fr;
     gap: 24px;
-    margin-bottom: 40px;
   }
   .sec__head-right {
     padding-top: 0;

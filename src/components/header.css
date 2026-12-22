@@ -15,6 +15,12 @@
   gap: 36px;
 }
 
+@media (min-width: 1024px) {
+  .top__in.wrap {
+    display: flex;
+  }
+}
+
 .top__logo {
   flex: 0 0 auto;
   display: inline-flex;

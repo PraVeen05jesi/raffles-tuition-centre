@@ -145,6 +145,25 @@
   text-decoration: underline;
 }
 
+.close__privacy {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-family: Inter, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #A5A6AA;
+}
+
+.close__privacy a {
+  color: var(--teal);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.close__privacy a:hover {
+  color: #FFFFFF;
+}
+
 .close__addresses {
   display: flex;
   flex-direction: column;
@@ -165,6 +184,27 @@
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--teal);
+}
+
+.addr__map {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+.addr__map svg {
+  width: 56px;
+  height: 56px;
+  flex: 0 0 56px;
+  color: rgba(210, 211, 213, .72);
+  display: block;
+}
+
+.addr__leader {
+  flex: 0 0 24px;
+  height: 1px;
+  background: var(--rule-dark);
+  margin-top: 19.6px;
 }
 
 .addr__body {

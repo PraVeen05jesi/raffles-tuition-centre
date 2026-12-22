@@ -38,6 +38,9 @@ export function Fees() {
                   data-anim="accent-rule"
                 />
               )}
+              {index >= 2 && (
+                <span className="row-rule row-rule--top" aria-hidden="true" data-anim="row-rule" />
+              )}
               <span className="term__num">{term.num}</span>
               <p className="term__text">{term.text}</p>
             </li>

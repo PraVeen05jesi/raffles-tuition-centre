@@ -65,7 +65,12 @@ export function Courses() {
   return (
     <section id="courses" className="band" aria-labelledby="courses-heading">
       <div className="wrap">
-        <SectionHead eyebrow="Programmes" heading="Our Courses" headingId="courses-heading">
+        <SectionHead
+          eyebrow="Programmes"
+          heading="Our Courses"
+          headingId="courses-heading"
+          marginNote="Ten lessons to a course"
+        >
           <p>
             Two Tamil programmes, both taught in small groups and aligned to the MOE syllabus and the Cambridge curriculum. Primary covers PSLE preparation; Secondary covers O-Level and IGCSE.
           </p>
@@ -105,6 +110,7 @@ export function Courses() {
                       <li key={spec.label} data-anim="spec-row">
                         <span className="course__spec-label">{spec.label}</span>
                         <span className="course__spec-value">{spec.value}</span>
+                        <span className="row-rule" aria-hidden="true" data-anim="row-rule" />
                       </li>
                     ))}
                   </ul>

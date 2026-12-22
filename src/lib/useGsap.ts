@@ -1,8 +1,11 @@
 import { useEffect, type RefObject } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { SplitText } from 'gsap/SplitText';
 
-gsap.registerPlugin(ScrollTrigger);
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+}
 
 export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
   useEffect(() => {
@@ -11,6 +14,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
 
     let cancelled = false;
     const mm = gsap.matchMedia();
+    let h1Split: SplitText | null = null;
 
     const ctx = gsap.context(() => {
       mm.add('(prefers-reduced-motion: no-preference)', () => {
@@ -25,6 +29,32 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
             stagger: 0.09,
             clearProps: 'transform,opacity',
           });
+        }
+
+        // 12. h1.lines — SplitText by line only, starting with hero.enter
+        const h1 = root.querySelector<HTMLElement>('[data-anim="h1-lines"]');
+        if (h1) {
+          const runSplit = () => {
+            if (cancelled || h1Split) return;
+            ctx.add(() => {
+              h1Split = SplitText.create(h1, { type: 'lines', linesClass: 'h1-line' });
+              gsap.from(h1Split.lines, {
+                y: 24,
+                opacity: 0,
+                duration: 0.9,
+                ease: 'power3.out',
+                stagger: 0.09,
+                clearProps: 'transform,opacity',
+              });
+            });
+          };
+          if (document.fonts && document.fonts.status === 'loaded') {
+            runSplit();
+          } else if (document.fonts?.ready) {
+            document.fonts.ready.then(runSplit);
+          } else {
+            runSplit();
+          }
         }
 
         // 2. hero.photo — on mount, delay 0.15
@@ -105,7 +135,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
           });
         });
 
-        // 6. rows.rise — principle rows, course spec rows, timetable rows, fee terms
+        // 6. rows.rise & 13. rules.draw — separate divider spans so row text is never delayed
         const rowGroups: Array<{ container: string; item: string }> = [
           { container: '[data-anim="principles-list"]', item: '[data-anim="principle-row"]' },
           { container: '[data-anim="courses-list"]', item: '[data-anim="spec-row"]' },
@@ -116,20 +146,39 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
           const el = root.querySelector(container);
           if (!el) return;
           const items = el.querySelectorAll(item);
-          if (items.length === 0) return;
-          gsap.from(items, {
-            y: 14,
-            opacity: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-            stagger: { each: 0.06, amount: 0.4 },
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 85%',
-              once: true,
-            },
-          });
+          if (items.length > 0) {
+            gsap.from(items, {
+              y: 14,
+              opacity: 0,
+              duration: 0.5,
+              ease: 'power2.out',
+              stagger: { each: 0.06, amount: 0.4 },
+              clearProps: 'transform,opacity',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                once: true,
+              },
+            });
+          }
+
+          // 13. rules.draw — every row divider inside the list
+          const rowRules = el.querySelectorAll('[data-anim="row-rule"]');
+          if (rowRules.length > 0) {
+            gsap.from(rowRules, {
+              scaleX: 0,
+              transformOrigin: 'left center',
+              duration: 0.4,
+              ease: 'power2.inOut',
+              stagger: 0.06,
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: el,
+                start: 'top 85%',
+                once: true,
+              },
+            });
+          }
         });
 
         // 7. daybar.fill — clip-path inset(0 100% 0 0) -> inset(0 0% 0 0)
@@ -260,6 +309,8 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
             },
           });
         }
+
+        // 14. paper.grain — static CSS texture on .hero__copy::after (no tween, not animated)
       });
     }, root);
 
@@ -271,6 +322,7 @@ export function useProspectusMotion(rootRef: RefObject<HTMLElement | null>) {
 
     return () => {
       cancelled = true;
+      h1Split?.revert();
       mm.revert();
       ctx.revert();
     };

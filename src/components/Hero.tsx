@@ -1,4 +1,8 @@
 import heroLessonUrl from '../assets/images/hero-lesson.jpg';
+import heroLesson640Jpg from '../assets/images/responsive/hero-lesson-640w.jpg';
+import heroLesson640Webp from '../assets/images/responsive/hero-lesson-640w.webp';
+import heroLesson1024Webp from '../assets/images/responsive/hero-lesson-1024w.webp';
+import { TamilSpecimenMark } from './marks/TamilSpecimenMark';
 import './hero.css';
 
 export function Hero() {
@@ -9,7 +13,7 @@ export function Hero() {
           <p className="eyebrow hero__eyebrow" data-anim="hero-enter">
             MOE &amp; Cambridge · Primary &amp; Secondary · Singapore
           </p>
-          <h1 id="hero-heading" className="hero__title" data-anim="hero-enter">
+          <h1 id="hero-heading" className="hero__title" data-anim="h1-lines">
             Primary and Secondary <em>Tamil tuition</em> in Singapore
           </h1>
           <p className="hero__standfirst" data-anim="hero-enter">
@@ -27,16 +31,28 @@ export function Hero() {
             </a>
           </div>
         </div>
+        <div className="hero__specimen" aria-hidden="true">
+          <TamilSpecimenMark />
+        </div>
       </div>
 
       <figure className="hero__media">
-        <img
-          src={heroLessonUrl}
-          alt="A Tamil lesson in progress: a teacher at the whiteboard and a class of primary students at their desks"
-          width={1024}
-          height={512}
-          data-anim="hero-photo"
-        />
+        <picture>
+          <source
+            type="image/webp"
+            srcSet={`${heroLesson640Webp} 640w, ${heroLesson1024Webp} 1024w`}
+            sizes="(max-width: 1000px) 100vw, 49vw"
+          />
+          <img
+            src={heroLessonUrl}
+            srcSet={`${heroLesson640Jpg} 640w, ${heroLessonUrl} 1024w`}
+            sizes="(max-width: 1000px) 100vw, 49vw"
+            alt="A Tamil lesson in progress: a teacher at the whiteboard and a class of primary students at their desks"
+            width={1024}
+            height={512}
+            data-anim="hero-photo"
+          />
+        </picture>
       </figure>
     </section>
   );

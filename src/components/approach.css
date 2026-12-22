@@ -19,13 +19,37 @@
 }
 
 .principle {
+  position: relative;
   display: grid;
   grid-template-columns: 92px 1fr;
   gap: 0 24px;
   padding: 30px 0 34px;
-  border-top: 1px solid var(--rule);
   align-items: start;
   min-width: 0;
+}
+
+.approach__plan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 30px 0 34px;
+  color: var(--accent);
+}
+
+.approach__plan-plate {
+  width: 92px;
+  height: 92px;
+  background: rgba(82, 95, 225, .07);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.approach__plan-plate svg {
+  width: 56px;
+  height: 56px;
+  display: block;
 }
 
 .principle__mark {
@@ -86,6 +110,17 @@
     height: 64px;
   }
   .principle__mark svg {
+    width: 40px;
+    height: 40px;
+  }
+  .approach__plan {
+    padding: 24px 0 0;
+  }
+  .approach__plan-plate {
+    width: 64px;
+    height: 64px;
+  }
+  .approach__plan-plate svg {
     width: 40px;
     height: 40px;
   }
