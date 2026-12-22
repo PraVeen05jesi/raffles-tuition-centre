@@ -1,0 +1,15 @@
+node_modules
+dist
+.DS_Store
+*.log
+.env
+.env.*
+upload
+.android
+.gradle
+.gemini
+.bash_logout
+.bashrc
+.profile
+.cache
+.npm

@@ -1,0 +1,26 @@
+:root {
+  /* ground */
+  --paper:  #FFFFFF;   /* page ground */
+  --field:  #F7F7FF;   /* pale lavender: testimonial band, pay-plan stop block, day-bar lunch */
+  --dark:   #1B1B25;   /* the footer, and nothing else */
+
+  /* ink */
+  --ink:    #1F242E;   /* all headings and body text on light */
+  --on-dark:#D2D3D5;   /* body text on --dark */
+  --body:   rgba(31,36,46,.72);  /* running copy */
+  --muted:  rgba(31,36,46,.66);  /* labels, eyebrows, secondary lines */
+
+  /* brand */
+  --accent:      #525FE1;  /* violet: the hero field, links, accents, first rules */
+  --accent-deep: #3A48D4;  /* violet hover, defined by the centre, currently unused */
+  --yellow: #FEC923;  /* the facts band ground, one CTA hover, the pay-plan button */
+  --pink:   #E51E69;  /* logo colour: marks, the pay-plan stop rule, one SVG check */
+  --teal:   #2CBBC6;  /* logo colour: footer labels, one day-bar block, two SVG leaves */
+  --coral:  #F1503C;  /* the centre's link2. Defined, deliberately unused. See 2.2 */
+
+  /* lines */
+  --rule:       rgba(31,36,46,.14);  /* every hairline on light */
+  --rule-warm:  rgba(31,36,46,.22);  /* dividers inside the yellow band */
+  --rule-dark:  rgba(255,255,255,.14); /* the footer legal rule */
+  --on-violet:  rgba(255,255,255,.95); /* copy on the violet field */
+}
