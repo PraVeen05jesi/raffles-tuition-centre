@@ -175,7 +175,7 @@ export function Enquiry() {
                   <>
                     Could not send the form right now. Please email{' '}
                     <a href="mailto:hello@rafflestuition.sg">hello@rafflestuition.sg</a>{' '}
-                    or call <a href="tel:+6590012345">+65 9001 2345</a>.
+                    or call <a href="tel:+6591700870">+65 9170 0870</a>.
                   </>
                 )}
               </p>
@@ -204,8 +204,8 @@ export function Enquiry() {
             <address className="addr">
               <p className="addr__label">Contact</p>
               <p className="addr__body">
-                {/* AUDIT #1: The live site displays +65 9001 2345 but its own link dials a different number. Display kept, tel:+6590012345 used. Keep this comment; do not change either value. */}
-                <a href="tel:+6590012345">+65 9001 2345</a>
+                {/* AUDIT #1: Resolved — client confirmed phone number updated from +65 9001 2345 to +65 9170 0870. */}
+                <a href="tel:+6591700870">+65 9170 0870</a>
                 <br />
                 {/* AUDIT #4: hello@rafflestuition.sg is the only real address; info@email.com and info@website.com are theme placeholders. Keep this comment; the placeholder addresses must not appear anywhere. */}
                 <a href="mailto:hello@rafflestuition.sg">hello@rafflestuition.sg</a>

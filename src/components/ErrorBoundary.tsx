@@ -28,7 +28,7 @@ export class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundarySt
           </h1>
           <p>
             Something went wrong while loading interactive features. Please reload the page, or contact us directly at{' '}
-            <a href="tel:+6590012345">+65 9001 2345</a> or{' '}
+            <a href="tel:+6591700870">+65 9170 0870</a> or{' '}
             <a href="mailto:hello@rafflestuition.sg">hello@rafflestuition.sg</a>.
           </p>
         </main>

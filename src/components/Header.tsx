@@ -43,9 +43,9 @@ export function Header() {
           ))}
         </nav>
 
-        {/* AUDIT #1: The live site displays +65 9001 2345 but its own link dials a different number. Display kept, tel:+6590012345 used. Keep this comment; do not change either value. */}
-        <a className="top__phone" href="tel:+6590012345">
-          +65 9001 2345
+        {/* AUDIT #1: Resolved — client confirmed phone number updated from +65 9001 2345 to +65 9170 0870. */}
+        <a className="top__phone" href="tel:+6591700870">
+          +65 9170 0870
         </a>
 
         <details className="top__menu" ref={detailsRef}>

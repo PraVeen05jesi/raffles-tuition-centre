@@ -25,8 +25,8 @@ export const SITE_FACTS = {
   /** [needs client] Singapore UEN if the client wants it published in schema/footer. */
   uen: null as string | null,
 
-  /** Confirmed published phone line (matches rafflestuition.sg). */
-  telephone: '+65 9001 2345',
+  /** Confirmed published phone line (updated per client request). */
+  telephone: '+65 9170 0870',
 
   /** Published enquiry mailbox (see AUDIT #4 in Enquiry.tsx). */
   email: 'hello@rafflestuition.sg',

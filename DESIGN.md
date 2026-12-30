@@ -341,7 +341,7 @@ you have to build.
 | --- | --- |
 | Logo | `alt="Raffles Tuition Centre"`, rendered at `height: 46px` (34px at ≤820). Source is a 669×259 PNG with transparency — see section 11 |
 | Nav | `Courses` → `#courses`, `About` → `#approach`, `Timetable` → `#timetable`, `Teachers` → `#teachers`, `Contact` → `#contact`. In this order, even though About sits above Courses on the page |
-| Phone pill | `+65 9001 2345` → `tel:+6590012345` |
+| Phone pill | `+65 9170 0870` → `tel:+6591700870` |
 | Mobile menu | `<details>` + `<summary>Menu</summary>` revealing the same five links, below 820px only |
 
 **Layout.** `position: sticky; top: 0; z-index: 20`. Ground `rgba(255,255,255,.94)` with
@@ -738,10 +738,10 @@ success message.
 **The address column.** Three `<address>` blocks, each with a label in Inter 600 11px `.16em`
 uppercase `--teal`, then the content in Inter 16px/1.8 `--on-dark`:
 - **Campus** — 7 Hindoo Road Singapore 209108
-- **Contact** — +65 9001 2345 hello@rafflestuition.sg
+- **Contact** — +65 9170 0870 hello@rafflestuition.sg
 - **Classes** — Saturdays, 10:00 – 17:00
 
-The phone number and the mailbox are links (`tel:+6590012345`, `mailto:hello@rafflestuition.sg`),
+The phone number and the mailbox are links (`tel:+6591700870`, `mailto:hello@rafflestuition.sg`),
 underlined on hover, not otherwise.
 
 **Legal.** Left: `Raffles Tuition Pte Ltd © 2026. All rights reserved.`. Right: the static build carries
@@ -1044,7 +1044,7 @@ not a plausible number.
 
 | Marker | Where | What it says, and what the build must do |
 | --- | --- | --- |
-| `AUDIT #1` | header phone pill, and the footer contact block | The live site displays +65 9001 2345 but its own link dials a different number. Display kept, `tel:+6590012345` used. **Keep the comment; do not change either value.** |
+| `AUDIT #1` | header phone pill, and the footer contact block | Resolved: client confirmed and updated from `+65 9001 2345` to `+65 9170 0870` (`tel:+6591700870`). |
 | `AUDIT #21` | under both course prices | The period the rate covers, and the lessons it includes, are not stated on the current site. **Keep the comment. Do not add "per month", "per term" or "per course" anywhere.** |
 | `AUDIT #18 / #19` | inside both course spec lists | The site's "Duration 6 hours" and "Delivery Private 1-1" contradict the 90-minute Saturday class and the 5-student capacity, so they are omitted. **Keep the comment; do not reinstate either claim.** |
 | `AUDIT #4` | footer contact block | `hello@rafflestuition.sg` is the only real address; `info@email.com` and `info@website.com` are theme placeholders. **Keep the comment; the placeholder addresses must not appear anywhere.** |
